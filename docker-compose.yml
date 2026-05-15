@@ -1,0 +1,32 @@
+services:
+  paymentservice:
+    build:
+      context: .
+      dockerfile: PaymentService/Dockerfile
+    image: circuitbreakerdemo/paymentservice
+    container_name: paymentservice
+    ports:
+      - "5255:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  orderservice:
+    build:
+      context: .
+      dockerfile: OrderService/Dockerfile
+    image: circuitbreakerdemo/orderservice
+    container_name: orderservice
+    ports:
+      - "5202:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Inside docker network, address PaymentService by service name.
+      - PaymentService__BaseUrl=http://paymentservice:8080
+    depends_on:
+      paymentservice:
+        condition: service_started

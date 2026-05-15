@@ -1,0 +1,10 @@
+## .gitignore for .NET / VS / Rider
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+*.log
+.DS_Store
