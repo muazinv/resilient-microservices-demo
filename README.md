@@ -1,4 +1,4 @@
-# Resilience .NET App
+# Resilient .NET
 
 A heavily-commented, **production-grade educational** .NET 8 solution that teaches the
 **Circuit Breaker pattern** end-to-end using **Polly v8 Resilience Pipelines**,
